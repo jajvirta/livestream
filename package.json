@@ -1,0 +1,11 @@
+{
+  "name": "livestream-scoreboard",
+  "version": "1.0.0",
+  "description": "Live scoreboard overlay and scorekeeper control page (S3 + CloudFront + Lambda)",
+  "private": true,
+  "scripts": {
+    "dev": "node --watch infra/dev-server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "deploy": "./deploy.sh"
+  }
+}

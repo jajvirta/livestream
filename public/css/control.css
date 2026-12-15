@@ -1,0 +1,35 @@
+:root { --bg: #101422; --card: #1c2238; --line: #39425f; --accent: #f5c542; --text: #f2f4fa; --muted: #a9b1c9; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--text); font: 17px/1.4 -apple-system, system-ui, sans-serif; touch-action: manipulation;
+  padding: max(12px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom)); max-width: 640px; margin: auto; }
+header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+h1 { font-size: 18px; }
+#match { color: var(--muted); }
+#status { margin-left: auto; font-size: 14px; color: var(--muted); }
+#status.bad { color: #ff8a80; font-weight: 700; }
+.teams { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.team { background: var(--card); border-radius: 14px; padding: 12px; text-align: center; min-width: 0; }
+h2 { font-size: 18px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+output { display: block; font-size: 72px; line-height: 1.15; font-weight: 800; font-variant-numeric: tabular-nums; }
+button { font: inherit; font-weight: 700; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 12px; min-height: 52px; width: 100%; touch-action: manipulation; }
+button:active { opacity: .6; }
+.buttons { display: grid; gap: 8px; }
+.buttons .plus { min-height: 88px; font-size: 32px; }
+.plus, .primary { background: var(--accent); border-color: var(--accent); color: #101422; }
+.danger { border-color: #ff8a80; color: #ff8a80; }
+#error { min-height: 24px; margin: 10px 0; color: #ff8a80; }
+form { display: grid; gap: 10px; margin: 14px 0 24px; }
+label { display: grid; gap: 4px; color: var(--muted); font-size: 15px; }
+input { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; width: 100%; }
+summary { padding: 12px 0; cursor: pointer; }
+.help h3 { font-size: 15px; margin-top: 10px; }
+.help ol, .help ul { padding-left: 22px; margin: 6px 0 14px; color: var(--muted); font-size: 15px; }
+.help li { margin-bottom: 6px; }
+.help b { color: var(--text); }
+main > h3 { font-size: 15px; color: var(--muted); margin-bottom: 6px; }
+.wins { margin-bottom: 14px; }
+.wins h2 { font-size: 15px; }
+.wins output { font-size: 34px; }
+.wins .buttons { grid-template-columns: 1fr 1fr; }
+.wins .buttons .plus { min-height: 52px; font-size: inherit; order: 1; }

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scoreboard overlay</title>
+  <link rel="stylesheet" href="css/overlay.css">
+</head>
+<body>
+  <div id="board" hidden>
+    <div id="info" class="info"></div>
+    <div id="bar" class="bar">
+      <span id="homeName" class="name"></span>
+      <span id="home" class="score"></span>
+      <span id="away" class="score away"></span>
+      <span id="awayName" class="name"></span>
+      <span id="homeClub" class="team"></span>
+      <span id="homeWins" class="team wins"></span>
+      <span id="awayWins" class="team wins away"></span>
+      <span id="awayClub" class="team"></span>
+    </div>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/overlay.js"></script>
+</body>
+</html>

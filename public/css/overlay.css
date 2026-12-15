@@ -1,0 +1,25 @@
+/* Transparent page. Sizes follow the widget's HEIGHT (the board fills it), so
+ * a wider widget only adds room, e.g. 1800 x 350. If the widget is narrow for
+ * its height, the width limits the size instead (1.6vw per unit). */
+* { box-sizing: border-box; margin: 0; }
+html, body { background: transparent; overflow: hidden; }
+/* Bottom-aligned, so the bar stays put when the race tab is empty. */
+body { height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; }
+#board { --u: min(100vh / 18.2, 1.6vw); /* board is 18.1 units high */ width: 100vw; font: 700 calc(2.6 * var(--u))/1.2 -apple-system, system-ui, sans-serif; color: #fff; }
+#board[hidden] { display: none; }
+/* Tab on top of the scores, e.g. "Race to 7". */
+.info { width: fit-content; min-width: calc(18 * var(--u)); max-width: 90vw; margin: 0 auto; padding: calc(.6 * var(--u)) calc(2 * var(--u)); text-align: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: #2b3350; border-radius: calc(1.2 * var(--u)) calc(1.2 * var(--u)) 0 0; }
+.info:empty { display: none; }
+/* One grid for both rows, so the team score lines up under the racks. */
+.bar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr); grid-template-rows: calc(9 * var(--u)); grid-auto-rows: calc(4.8 * var(--u)); background: rgba(16, 20, 34, .88); border-radius: calc(1.5 * var(--u)); overflow: hidden; }
+.name, .team { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center; }
+.name { align-self: center; margin: 0 calc(1.2 * var(--u)); font-size: calc(5.2 * var(--u)); } /* overlay.js shrinks this for long names */
+.score { min-width: calc(9 * var(--u)); padding: 0 calc(1.2 * var(--u)); display: grid; place-items: center; font-size: calc(7 * var(--u)); font-variant-numeric: tabular-nums; background: #f5c542; color: #101422; }
+.away { border-left: calc(.4 * var(--u)) solid #101422; }
+/* Team match: smaller, on its own colour. Hidden when no team names are set. */
+.team { padding: 0 calc(1.2 * var(--u)); font-size: calc(3 * var(--u)); line-height: calc(4.8 * var(--u)); background: #2b3350; color: #dfe4f2; }
+.wins { font-size: calc(3.6 * var(--u)); font-variant-numeric: tabular-nums; color: #f5c542; }
+/* Names next to the scores; with a wide widget the empty space is at the ends. */
+#homeName, #homeClub { text-align: right; }
+#awayName, #awayClub { text-align: left; }
+.no-teams .team { display: none; } /* overlay.js shrinks long team names */

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#101422">
+  <meta name="referrer" content="no-referrer">
+  <title>Scorekeeper</title>
+  <link rel="stylesheet" href="css/control.css">
+</head>
+<body>
+  <header><h1>Scorekeeper</h1><span id="match"></span><span id="status" role="status">Connecting…</span></header>
+
+  <form id="login" hidden>
+    <label>Scorekeeper key <input id="key" type="password" autocomplete="off" required></label>
+    <button class="primary">Continue</button>
+  </form>
+
+  <main id="app" hidden>
+    <section class="teams">
+      <div class="team" data-team="home"><h2 id="homeName"></h2><output id="home">0</output><div class="buttons"></div></div>
+      <div class="team" data-team="away"><h2 id="awayName"></h2><output id="away">0</output><div class="buttons"></div></div>
+    </section>
+    <p id="error" role="alert"></p>
+    <h3>Team match</h3>
+    <section class="teams wins">
+      <div class="team" data-team="homeWins"><h2 id="homeClub"></h2><output id="homeWins">0</output><div class="buttons"></div></div>
+      <div class="team" data-team="awayWins"><h2 id="awayClub"></h2><output id="awayWins">0</output><div class="buttons"></div></div>
+    </section>
+
+    <details>
+      <summary>Players, teams, race and corrections</summary>
+      <form id="edit">
+        <label>Player 1 <input name="homeName" maxlength="40"></label>
+        <label>Player 1 team <input name="homeClub" maxlength="40" placeholder="Piljardikerho"></label>
+        <label>Player 2 <input name="awayName" maxlength="40"></label>
+        <label>Player 2 team <input name="awayClub" maxlength="40" placeholder="BKS Starat"></label>
+        <label>Game and race <input name="info" maxlength="40" placeholder="9-ball · Race to 7"></label>
+        <button class="primary">Save</button>
+      </form>
+      <form id="fix">
+        <label>Player 1 racks <input name="home" type="number" min="0" max="9999" inputmode="numeric" required></label>
+        <label>Player 2 racks <input name="away" type="number" min="0" max="9999" inputmode="numeric" required></label>
+        <label>Team 1 matches won <input name="homeWins" type="number" min="0" max="9999" inputmode="numeric" required></label>
+        <label>Team 2 matches won <input name="awayWins" type="number" min="0" max="9999" inputmode="numeric" required></label>
+        <button>Set exact scores</button>
+      </form>
+      <div class="buttons">
+        <button id="reset" class="danger">Next player match (racks 0–0)</button>
+        <button id="resetAll" class="danger">New team match (everything 0–0)</button>
+      </div>
+    </details>
+
+    <details class="help">
+      <summary>Instructions</summary>
+      <h3>Before the match</h3>
+      <ol>
+        <li>In YouTube Studio, schedule the stream: <b>Streaming software</b>, title, thumbnail and visibility.</li>
+        <li>Here, open <b>Players, teams, race and corrections</b>. Fill in the players, teams and race, then tap <b>Save</b>.</li>
+        <li>Tap <b>New team match</b>. Names, teams and race are kept.</li>
+        <li>In PRISM, select the scheduled stream, check that the scoreboard shows, and go live.</li>
+      </ol>
+      <h3>During the match</h3>
+      <ul>
+        <li>Tap <b>+1</b> as soon as a rack is won. Follow the table, not the YouTube stream, which runs behind.</li>
+        <li>Wrong tap? Use <b>−1</b>, or <b>Set exact scores</b>.</li>
+        <li>Several people can keep score, but agree who taps so a rack isn’t counted twice.</li>
+        <li><b>Not confirmed</b> or <b>No connection</b>: check the score before tapping again.</li>
+      </ul>
+      <h3>Between player matches</h3>
+      <ol>
+        <li>Tap <b>+1</b> under <b>Team match</b> for the winner’s team. It doesn’t update by itself.</li>
+        <li>When the next match is about to start, change the players and tap <b>Save</b>.</li>
+        <li>Tap <b>Next player match</b>. The team score is kept.</li>
+      </ol>
+      <h3>After the match</h3>
+      <ul>
+        <li>End the stream in PRISM. Leave the final score up until it has ended.</li>
+      </ul>
+    </details>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/control.js"></script>
+</body>
+</html>

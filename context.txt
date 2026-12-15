@@ -1,0 +1,77 @@
+CONTEXT: Livestreaming a scored game (sports) to YouTube from an iPhone,
+with a live-updating scoreboard overlay. Based in Finland.
+
+=== CURRENT WORKING SETUP (first stream went smoothly) ===
+
+Hardware: iPhone 16e on a stand. Second device (computer/phone) runs the
+scoreboard controller.
+
+Stack:
+- PRISM Live Studio (iOS, free, by NAVER) as the encoder
+- YouTube linked via Google login (PRISM creates the broadcast; no stream
+  key needed; the 50-subscriber rule applies to the YouTube app, not encoders)
+- Scoreboard = overlays.uno widget, natively integrated in PRISM
+- Controller opened on a second device via QR code or copied URL
+
+PRISM UI notes learned the hard way:
+- My Studio (overlays/widgets/text) = swipe sideways on the live preview;
+  works DURING the broadcast
+- Privacy: Live -> YouTube icon -> Unlisted
+- Share link: Live -> Sharing icon -> Copy url (do it before going live;
+  in-broadcast sharing is Android-only)
+- Mic/camera toggle while live: "..." button, upper left. TOGGLE ONLY.
+  There is no volume fader on mobile in camera mode. The real Audio Mixer
+  with level sliders is PRISM Desktop only. (ScreenCast mode on mobile has
+  a partial exception.)
+- Lock overlay sources after positioning
+- Set YouTube low-latency (important for sports: score vs. play sync)
+- Free tier applies a PRISM watermark; removal needs Plus
+- GOTCHA: web-based overlay widgets do NOT auto-reappear after an app
+  restart. Must reactivate in My Studio before every stream.
+- "Save video after streaming" saves a local copy
+
+YouTube notes:
+- No audio/volume control exists in Studio or Live Control Room. Whatever
+  leaves the encoder is what viewers get. Fix audio at the phone.
+- Auto chat translation: Settings gear in the EXPANDED chat panel in the
+  YouTube mobile app. Mobile-only feature, so there's no toggle in Studio's
+  three-dot menu on desktop. Only affects creator/moderator devices;
+  viewers always see the original. Resets per stream.
+- Stale thumbnail when sharing a link = the sharing app's cached preview,
+  not YouTube. Fix: append &x=2 to the URL, or use Facebook Sharing
+  Debugger / LinkedIn Post Inspector to re-scrape.
+- Starting a new broadcast creates a new video ID and a new URL, which
+  kills any previously shared link.
+
+=== OPEN / NEXT STEPS ===
+
+1. Move streaming to a dedicated iPhone 12 (so the personal 16e isn't tied
+   up). A14 handles 1080p easily; real limits are battery age, heat
+   (prefer 1080p30), and worse low-light than the 16e.
+   To do: install PRISM, sign in, link YouTube, reconnect THE SAME
+   overlays.uno account, enable Focus/DND + Guided Access, check
+   SIM/connectivity (Wi-Fi-only means tethering, which defeats the point),
+   free storage, clean the camera glass. Test unlisted first.
+
+2. Custom scoreboard on AWS, replacing overlays.uno. Goals: multiple
+   simultaneous scorekeepers + score pulled from an external source.
+   User has an AWS account and an existing CloudFront distribution.
+   Agreed design:
+   - S3 behind existing CloudFront: overlay.html (PRISM Web widget source)
+     + control.html (scorekeepers)
+   - DynamoDB: one item per match (scores, team names, period)
+   - Lambda + API Gateway: GET /score, POST /score
+   - Extra CloudFront behavior on /api/* -> API Gateway origin (same-origin,
+     no CORS; ~1s TTL to collapse polling into 1 Lambda call/sec)
+   - Concurrency: control page sends INTENT ("home +1"), not result;
+     Lambda uses DynamoDB UpdateItem with ADD for atomic increments
+   - Overlay polls GET /score every ~1s. No WebSockets.
+   - Auth: shared token in a header, checked by Lambda
+   - Deliverables not yet written: Lambda, both pages, IaC
+
+3. UNANSWERED: where does the external score feed come from (league/
+   federation service, scoring app at the table, spreadsheet)? And is it
+   exposed on a public web page or API? This determines whether it's a
+   scheduled Lambda writing into the same DynamoDB item or a hard problem.
+
+4. UNANSWERED: CDK or plain CloudFormation for the infrastructure?
